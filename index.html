@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Монгол Яриа → Бичвэр | Дуу хоолойг текст болгох</title>
+  <meta name="description" content="Монгол хэлээр ярьсан яриаг шууд текст болгон хөрвүүлэх үнэгүй хэрэгсэл. Бүртгэлгүйгээр ашиглана." />
+  <meta property="og:title" content="Монгол Яриа → Бичвэр" />
+  <meta property="og:description" content="Монгол хэлээр ярьсан яриаг шууд текст болгоно. Бүртгэлгүй." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Mongolian&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">🎙️</span>
+      <div class="brand-text">
+        <strong>Монгол Яриа → Бичвэр</strong>
+        <small>Дуу хоолойг текст болгох</small>
+      </div>
+    </div>
+    <div class="header-badge">Бүртгэлгүй · Үнэгүй</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Монгол хэлээр ярь, тэр даруй <span class="grad">текст</span> бол.</h1>
+      <p class="sub">Микрофоноо асааж ярихад л болоо. Нэвтрэх, бүртгүүлэх шаардлагагүй — бүх зүйл таны хөтөч дээр шууд ажиллана.</p>
+    </section>
+
+    <!-- Usage meter (local) -->
+    <section class="usage-card">
+      <div class="usage-row">
+        <span class="usage-label">Энэ удаагийн ашиглалт</span>
+        <span class="usage-value"><span id="usageTokens">0</span> / 1,000,000 токен</span>
+      </div>
+      <div class="usage-bar"><div class="usage-fill" id="usageFill"></div></div>
+    </section>
+
+    <!-- Main panel -->
+    <section class="panel">
+      <div class="panel-top">
+        <div class="status" id="statusWrap">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Бэлэн</span>
+        </div>
+        <div class="lang-pick">
+          <label for="langSelect">Хэл:</label>
+          <select id="langSelect">
+            <option value="mn-MN" selected>Монгол (mn-MN)</option>
+            <option value="en-US">English (en-US)</option>
+            <option value="ru-RU">Русский (ru-RU)</option>
+          </select>
+        </div>
+      </div>
+
+      <textarea id="transcript" class="transcript" placeholder="Энд таны яриа бичвэр болж гарч ирнэ…  «Эхлүүлэх» товчийг дарж ярьж эхэлнэ үү."></textarea>
+      <div class="interim" id="interim"></div>
+
+      <div class="counters">
+        <div class="counter"><strong id="wordCount">0</strong><span>үг</span></div>
+        <div class="counter"><strong id="charCount">0</strong><span>тэмдэгт</span></div>
+        <div class="counter"><strong id="tokenCount">0</strong><span>≈ токен</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="mic-icon">🎙️</span> Эхлүүлэх
+        </button>
+        <button id="stopBtn" class="btn btn-ghost" disabled>⏹ Зогсоох</button>
+        <button id="copyBtn" class="btn btn-soft">📋 Хуулах</button>
+        <button id="saveBtn" class="btn btn-soft">💾 Хадгалах</button>
+        <button id="downloadBtn" class="btn btn-soft">⬇️ Татах (.txt)</button>
+        <button id="clearBtn" class="btn btn-danger">🗑 Цэвэрлэх</button>
+      </div>
+
+      <p class="hint" id="hint"></p>
+    </section>
+
+    <!-- Saved history -->
+    <section class="history" id="historySection" hidden>
+      <div class="history-head">
+        <h2>Хадгалсан бичлэгүүд</h2>
+        <button id="clearHistoryBtn" class="link-btn">Бүгдийг устгах</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <!-- How to -->
+    <section class="howto">
+      <h2>Хэрхэн ашиглах вэ?</h2>
+      <ol class="steps">
+        <li><span class="step-no">1</span><div><strong>Ярь</strong><p>«Эхлүүлэх» товчийг дараад микрофоны зөвшөөрөл өгөөд монголоор ярина.</p></div></li>
+        <li><span class="step-no">2</span><div><strong>Хадгал</strong><p>Гарсан бичвэрээ хадгалах, хуулах эсвэл .txt болгон татаж авна.</p></div></li>
+        <li><span class="step-no">3</span><div><strong>Ашигла</strong><p>Бэлэн текстээ хаана ч хуулан тавьж хэрэглэнэ. Бүх зүйл таны төхөөрөмж дээр л хадгалагдана.</p></div></li>
+      </ol>
+      <p class="chrome-note">💡 Хамгийн сайн ажиллахын тулд <strong>Google Chrome</strong> хөтөч ашиглахыг зөвлөж байна.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>🔒 Таны яриа сервер рүү илгээгддэггүй — зөвхөн таны хөтчид боловсруулагдана.</p>
+    <p class="muted">Монгол Яриа → Бичвэр · Web Speech API ашигласан</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
